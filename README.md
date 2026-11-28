@@ -1,0 +1,100 @@
+# ipcalc
+
+> 零依赖的子网计算器:网络地址 / 广播 / 掩码 / 可用主机 / 子网切分,
+> IPv4 与 IPv6 双栈。基于标准库 `ipaddress`。
+
+![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![License](https://img.shields.io/badge/license-MIT-green)
+![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+![Tests](https://img.shields.io/badge/tests-20%20passing-success)
+
+## ✨ 特性
+
+- 🧮 **完整子网信息**:归一化 CIDR / 网络地址 / 广播地址 / 子网掩码 / 反掩码 /
+  地址总数 / 可用主机数 / 主机范围 / 私网判断
+- 🪓 **子网切分**:`--split 前缀` 列举切分结果(超 4096 个保护性报错)
+- 🎯 **包含判断**:`--contains 地址` 一眼确认地址是否落在网段内
+- 🌐 **双栈**:IPv4 与 IPv6;主机位非零的输入自动归一化
+- 📐 **/31 与 /32**:可用主机按业界惯例计算(2 与 1)
+- 📤 **`--json`** 结构化输出;20 个单元测试(已知网络锚定);三系统 CI
+
+## 📦 安装
+
+```bash
+git clone https://github.com/JAKE1266/ipcalc.git
+cd ipcalc
+python -m ipcalc --help      # 克隆即用
+
+pip install .                # 或安装为命令(获得 ipcalc 命令)
+```
+
+## 🚀 快速上手
+
+```bash
+ipcalc 192.168.1.0/24
+ipcalc 10.0.0.0/8 --split 12          # 切成 16 个 /12
+ipcalc 192.168.1.0/24 --contains 192.168.1.55
+ipcalc 2001:db8::/32 --json           # IPv6 同样支持
+```
+
+### 效果预览
+
+```
+网络        192.168.1.0/24
+网络地址    192.168.1.0
+广播地址    192.168.1.255
+子网掩码    255.255.255.0
+反掩码      0.0.0.255
+地址族      IPv4
+地址总数    256
+可用主机    254
+主机范围    192.168.1.1 → 192.168.1.254
+私网        是
+```
+
+## ❓ 常见问题
+
+**Q: 输入 192.168.1.5/24 会怎样?**
+自动归一化为 192.168.1.0/24(不因主机位非零而报错)。
+
+**Q: /31 和 /32 的可用主机怎么算?**
+按业界惯例:/31 有 2 个可用地址(点对点链路),/32 有 1 个;
+其余网络扣除网络地址与广播地址。
+
+**Q: 切分结果太多怎么办?**
+超过 4096 个子网会保护性报错;`--limit` 控制列举数量(默认 32)。
+
+**Q: 想发布到 PyPI?**
+`ipcalc` 是占位名,发布前请在 `pyproject.toml` 换一个未被占用的名字。
+
+## 📁 项目结构
+
+```
+ipcalc/
+├── .github/workflows/ci.yml   # CI:三系统 × Python 3.9-3.13(IPv4/IPv6 双冒烟)
+├── src/ipcalc/
+│   ├── core/network.py        # 子网信息 / 切分 / 包含判断(标准库 ipaddress)
+│   └── cli.py                 # 命令行入口
+├── tests/                     # 20 个单元测试
+└── pyproject.toml
+```
+
+## 🧪 开发与测试
+
+```bash
+PYTHONPATH=src python -m unittest discover -s tests -v
+```
+
+## 🗺 路线图
+
+- [ ] `--table` 输出给定掩码下的全部子网规格
+- [ ] 反向查询:给出起止地址推算最小覆盖 CIDR
+- [ ] IPv6 地址缩写规范化选项
+
+## 📄 许可证
+
+[MIT](LICENSE) —— 可自由使用、修改与分发。
+
+---
+
+*同系列项目:[PyToolBox](https://github.com/JAKE1266/py-toolbox) · [CashBook](https://github.com/JAKE1266/cashbook) · [gitdash](https://github.com/JAKE1266/gitdash) · [DevBox](https://github.com/JAKE1266/devbox) · [csvq](https://github.com/JAKE1266/csvq) · [cjktable](https://github.com/JAKE1266/cjktable) · [duviz](https://github.com/JAKE1266/duviz) · [httpoke](https://github.com/JAKE1266/httpoke) · [mdown](https://github.com/JAKE1266/mdown) · [msite](https://github.com/JAKE1266/msite) · [crony](https://github.com/JAKE1266/crony) · [pomo](https://github.com/JAKE1266/pomo) · [termplot](https://github.com/JAKE1266/termplot) · [filewatch](https://github.com/JAKE1266/filewatch) · [packpeek](https://github.com/JAKE1266/packpeek) · [statline](https://github.com/JAKE1266/statline) · [difftool](https://github.com/JAKE1266/difftool) · [wordfreq](https://github.com/JAKE1266/wordfreq) · [hexview](https://github.com/JAKE1266/hexview) · [quicktodo](https://github.com/JAKE1266/quicktodo) · [envcheck](https://github.com/JAKE1266/envcheck)*
