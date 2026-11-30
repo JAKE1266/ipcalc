@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ipcalc"
-version = "1.0.0"
-description = "ipcalc —— 零依赖的子网计算器:网络/广播/掩码/可用主机/主机范围/子网切分(IPv4 与 IPv6,标准库 ipaddress)"
+version = "1.0.1"
+description = "ipcalc —— 零依赖的子网计算器:网络/广播/掩码/可用主机/主机范围/子网切分(IPv4 与 IPv6,标准库 ipaddress,内嵌 cjktable)"
 readme = "README.md"
 requires-python = ">=3.9"
 license = { text = "MIT" }

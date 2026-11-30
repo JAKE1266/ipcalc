@@ -3,7 +3,11 @@
 import contextlib
 import io
 import json
+import os
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 
 from ipcalc import contains, network_info, split_network
 from ipcalc.cli import main
@@ -145,6 +149,30 @@ class CliTest(unittest.TestCase):
         code, _, err = self.run_cli("10.0.0.0/8", "--split", "32")
         self.assertEqual(code, 1)
         self.assertIn("超过上限", err)
+
+    def test_help_under_cp1252(self):
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
+        env["PYTHONIOENCODING"] = "cp1252:strict"
+        env["PYTHONUTF8"] = "0"
+        result = subprocess.run(
+            [sys.executable, "-m", "ipcalc", "--help"], env=env,
+            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+        self.assertIn("零依赖", result.stdout.decode("utf-8"))
+
+    def test_json_under_cp1252(self):
+        env = os.environ.copy()
+        env["PYTHONPATH"] = str(Path(__file__).resolve().parents[1] / "src")
+        env["PYTHONIOENCODING"] = "cp1252:strict"
+        env["PYTHONUTF8"] = "0"
+        result = subprocess.run(
+            [sys.executable, "-m", "ipcalc", "192.168.1.0/24", "--json"],
+            env=env, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr.decode("utf-8", "replace"))
+        self.assertEqual(json.loads(result.stdout.decode("utf-8"))["usable_hosts"], 254)
 
 
 if __name__ == "__main__":
