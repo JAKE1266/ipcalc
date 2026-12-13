@@ -14,9 +14,8 @@ import argparse
 import json
 import sys
 
-from cjktable import pad
-
 from . import __version__
+from ._vendor.cjktable import pad
 from .core.network import contains, network_info, split_network
 
 

@@ -175,5 +175,16 @@ class CliTest(unittest.TestCase):
         self.assertEqual(json.loads(result.stdout.decode("utf-8"))["usable_hosts"], 254)
 
 
+class VendoredLayoutTest(unittest.TestCase):
+    def test_cjktable_lives_inside_the_package(self):
+        """cjktable 只以私有副本内嵌在包内,不再以顶层包名随 wheel 安装(修复与 cjktable 库互相覆盖)。"""
+        src = Path(__file__).resolve().parents[1] / "src"
+        self.assertFalse((src / "cjktable").exists(), "cjktable 不应再占用顶层包名")
+        self.assertTrue(
+            (src / "ipcalc" / "_vendor" / "cjktable" / "core.py").is_file(),
+            "cjktable 应内嵌在 ipcalc/_vendor 下",
+        )
+
+
 if __name__ == "__main__":
     unittest.main()

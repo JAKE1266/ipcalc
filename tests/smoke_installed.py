@@ -5,12 +5,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-import cjktable
+from ipcalc._vendor import cjktable
 import ipcalc
 
 
 dist = metadata.distribution("ipcalc")
-assert dist.version == "1.0.1" == ipcalc.__version__
+assert dist.version == "1.0.2" == ipcalc.__version__
 assert dist.metadata["Requires-Python"] == ">=3.9"
 assert dist.metadata.get_all("Requires-Dist") is None
 files = {str(item).replace("\\", "/") for item in dist.files or []}
@@ -20,7 +20,9 @@ top_levels = {
     and not name.split("/", 1)[0].endswith(".dist-info")
     and not name.startswith("../")
 }
-assert top_levels == {"ipcalc", "cjktable"}, top_levels
+assert top_levels == {"ipcalc"}, top_levels
+assert "ipcalc/_vendor/cjktable/core.py" in files
+assert "ipcalc/_vendor/cjktable/LICENSE" in files
 for module in (ipcalc, cjktable):
     assert "site-packages" in Path(module.__file__).resolve().parts, module.__file__
 entry_name = next(name for name in files if name.endswith("entry_points.txt"))
@@ -47,8 +49,8 @@ def run(*args, expected=0):
     return result
 
 
-assert run(sys.executable, "-m", "ipcalc", "--version").stdout.strip() == "ipcalc 1.0.1"
-assert run(str(executable), "--version").stdout.strip() == "ipcalc 1.0.1"
+assert run(sys.executable, "-m", "ipcalc", "--version").stdout.strip() == "ipcalc 1.0.2"
+assert run(str(executable), "--version").stdout.strip() == "ipcalc 1.0.2"
 assert "零依赖" in run(sys.executable, "-m", "ipcalc", "--help").stdout
 
 report = run(sys.executable, "-m", "ipcalc", "192.168.1.0/24").stdout
@@ -67,4 +69,4 @@ run(str(executable), "192.168.1.0/24", "--json")
 invalid = run(sys.executable, "-m", "ipcalc", "not-a-network", expected=1)
 assert "错误" in invalid.stderr
 
-print("ipcalc 1.0.1 installed smoke OK")
+print("ipcalc 1.0.2 installed smoke OK")

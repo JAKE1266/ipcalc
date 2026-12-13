@@ -9,6 +9,6 @@
 
 from ipcalc.core.network import contains, network_info, split_network
 
-__version__ = "1.0.1"
+__version__ = "1.0.2"
 
 __all__ = ["contains", "network_info", "split_network", "__version__"]

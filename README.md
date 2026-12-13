@@ -6,7 +6,7 @@
 ![Python](https://img.shields.io/badge/python-3.9%2B-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
-![Tests](https://img.shields.io/badge/tests-22%20passing-success)
+![Tests](https://img.shields.io/badge/tests-23%20passing-success)
 
 ## ✨ 特性
 
@@ -16,7 +16,7 @@
 - 🎯 **包含判断**:`--contains 地址` 一眼确认地址是否落在网段内
 - 🌐 **双栈**:IPv4 与 IPv6;主机位非零的输入自动归一化
 - 📐 **/31 与 /32**:可用主机按业界惯例计算(2 与 1)
-- 📤 **`--json`** 结构化输出;22 个单元测试(已知网络锚定);三系统真实 wheel CI
+- 📤 **`--json`** 结构化输出;23 个单元测试(已知网络锚定);三系统真实 wheel CI
 
 ## 📦 安装
 
@@ -74,11 +74,11 @@ ipcalc 2001:db8::/32 --json           # IPv6 同样支持
 ipcalc/
 ├── .github/workflows/ci.yml   # CI:真实 wheel × 三系统 × Python 3.9-3.13
 ├── src/
-│   ├── cjktable/              # 内嵌 CJK 排版微库(随包分发)
 │   └── ipcalc/
+│       ├── _vendor/cjktable/      # 私有内嵌的 CJK 排版微库(不安装为顶层包)
 │       ├── core/network.py        # 子网信息 / 切分 / 包含判断(标准库 ipaddress)
-│       └── cli.py                 # 命令行入口
-├── tests/                     # 22 个单元测试 + 已安装冒烟
+│       └── cli.py                 # 命令行入口(对齐排版来自私有内嵌的 cjktable)
+├── tests/                     # 23 个单元测试 + 已安装冒烟
 ├── MANIFEST.in
 └── pyproject.toml
 ```
