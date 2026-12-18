@@ -1,3 +1,5 @@
+> **已并入 [pykit](https://github.com/JAKE1266/pykit)，请使用 pykit ipcalc** — 本仓库保留为历史参考。
+
 # ipcalc
 
 > 零依赖的子网计算器:网络地址 / 广播 / 掩码 / 可用主机 / 子网切分,
